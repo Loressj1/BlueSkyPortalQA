@@ -1,0 +1,312 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="bluesky.SiteMaster" %>
+
+<!DOCTYPE html>
+<html lang="es">
+<head runat="server">
+    <title>BlueSky Financial - Education HTML Template</title>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+
+    <!-- Bootstrap 5 (CDN). Si prefieres local, reemplaza por ~/css/bootstrap.min.css y ~/js/bootstrap.bundle.min.js -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous" />
+
+    <!-- CSS base y de terceros -->
+    <link href="<%: ResolveUrl("~/css/font-awesome.min.css") %>" rel="stylesheet" />
+    <link href="<%: ResolveUrl("~/css/owl.carousel.css") %>" rel="stylesheet" />
+    <link href="<%: ResolveUrl("~/css/owl.theme.default.min.css") %>" rel="stylesheet" />
+    <link href="<%: ResolveUrl("~/css/templatemo-style.css") %>" rel="stylesheet" />
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+    <!-- Tu CSS final (overrides y responsive) -->
+    <link href="<%: ResolveUrl("~/css/app.css") %>" rel="stylesheet" />
+
+    <style>
+        /* === NAVBAR LAYOUT – ÚNICA FUENTE DE VERDAD === */
+        @media (min-width: 992px) {
+            .navbar .navbar-collapse {
+                display: flex !important;
+                align-items: center !important;
+                justify-content: normal !important; 
+                gap: 0 !important;
+            }
+            /* Izquierda: logo/admin pegado a la izquierda */
+            .admin-left-group {
+                margin-right: auto !important;
+            }
+            /* Centro real (sin position absolute) */
+            .navbar-center {
+                position: static !important;
+                left: auto !important;
+                transform: none !important;
+                margin: 0 auto !important;
+                flex: 0 1 auto !important;
+            }
+            /* Derecha: login y dropdown alineados al borde derecho */
+            .nav-right-group {
+                margin-left: auto !important;
+                padding-right: 60px !important; 
+            }
+
+                .nav-right-group .nav-login {
+                    margin-left: 20px !important;
+                    white-space: nowrap !important; 
+                }
+            /* Opcional: compactar un poco el padding del menú central */
+            .navbar-center > li > a,
+            .navbar-center > li > .nav-link {
+                padding: 0 14px !important;
+            }
+            /* Evita que textos largos deformen el layout en la derecha */
+            .nav-right-group .dropdown > a,
+            .nav-right-group .nav-login > a,
+            .nav-right-group .nav-link {
+                white-space: nowrap !important;
+            }
+        }
+        /* Móvil: deja que el collapse fluya normal */
+        @media (max-width: 991px) {
+            .nav-right-group {
+                padding-right: 12px !important;
+            }
+        }
+
+        /* Espaciado para fixed-top navbar */
+        body {
+            padding-top: 70px;
+        }
+    </style>
+</head>
+
+<body id="top" data-bs-spy="scroll" data-bs-target="#mainNavbar" data-bs-offset="70" tabindex="0">
+    <form id="form1" runat="server">
+        <asp:ScriptManager ID="ScriptManager1" runat="server"></asp:ScriptManager>
+
+        <!-- PRE LOADER -->
+        <section class="preloader">
+            <div class="spinner"><span class="spinner-rotate"></span></div>
+        </section>
+
+        <!-- NAVBAR -->
+        <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top custom-navbar" role="navigation">
+            <div class="container">
+                <!-- Brand (visible siempre) -->
+                <a href="<%: ResolveUrl("~/Default.aspx") %>" class="navbar-brand">BlueSky Financial</a>
+
+                <!-- Botón colapsable Bootstrap 5 (móvil) -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+                    aria-controls="mainNavbar" aria-expanded="false" aria-label="Mostrar menú">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <!-- IZQUIERDA: Admin (icono) + (puedes dejar solo el ícono/acción) -->
+                    <ul class="navbar-nav admin-left-group">
+                        <li id="liAdminToggle" runat="server" visible="false" class="nav-item">
+                            <a href="#" class="nav-link admin-toggle-link" aria-controls="adminSidePanel" aria-expanded="false" title="Panel administrador">
+                                <span class="admin-lines" aria-hidden="true"></span>
+                            </a>
+                        </li>
+                    </ul>
+
+                    <!-- CENTRO: Menú principal -->
+                    <ul id="ulMenu" runat="server" class="navbar-nav mx-auto navbar-center nav-center-only">
+                        <asp:PlaceHolder ID="phMenuPrincipal" runat="server">
+                            <li class="nav-item"><a href="#top" class="nav-link smoothScroll">Inicio</a></li>
+                            <li class="nav-item"><a href="#about" class="nav-link smoothScroll">Acerca de</a></li>
+                            <li class="nav-item"><a href="#team" class="nav-link smoothScroll">Equipo</a></li>
+                            <li class="nav-item"><a href="#courses" class="nav-link smoothScroll">Cursos</a></li>
+                            <li class="nav-item"><a href="#testimonial" class="nav-link smoothScroll">Reseñas</a></li>
+                            <li class="nav-item"><a href="#contact" class="nav-link smoothScroll">Contacto</a></li>
+                        </asp:PlaceHolder>
+
+                        <asp:PlaceHolder ID="phMenuBasico" runat="server" Visible="false">
+                            <li class="nav-item"><a href="<%: ResolveUrl("~/Default.aspx") %>" class="nav-link">Inicio</a></li>
+                            <li class="nav-item active"><a href="<%: ResolveUrl("~/Cursos.aspx") %>" class="nav-link">Cursos</a></li>
+                        </asp:PlaceHolder>
+                    </ul>
+
+                    <!-- DERECHA: login / usuario -->
+                    <ul class="navbar-nav nav-right-group ms-lg-auto">
+                        <!-- No logueado -->
+                        <asp:PlaceHolder ID="phLoggedOut" runat="server">
+                            <li class="nav-item nav-login">
+                                <a class="nav-link" href="<%: ResolveUrl("~/IniciarSesion.aspx") %>">
+                                    <i class='bx bx-user-circle'></i>
+                                    <span>Iniciar sesión</span>
+                                </a>
+                            </li>
+                        </asp:PlaceHolder>
+
+                        <!-- Logueado: icono + nombre abre menú -->
+                        <asp:PlaceHolder ID="phLoggedIn" runat="server" Visible="false">
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" id="userDropdown"
+                                    data-bs-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false" style="font-size: 16px;">
+                                    <i class='bx bx-user-circle' style="font-size: 22px; vertical-align: middle;"></i>
+                                    <asp:Literal ID="litUserName" runat="server" />
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                                    <li>
+                                        <asp:LinkButton ID="lnkLogout" runat="server" OnClick="lnkLogout_Click" CssClass="dropdown-item" CausesValidation="false">
+                                            Cerrar sesión
+                                        </asp:LinkButton>
+                                    </li>
+                                </ul>
+                            </li>
+                        </asp:PlaceHolder>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- CONTENIDO -->
+        <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+
+        <!-- FOOTER -->
+        <asp:PlaceHolder ID="phFooter" runat="server">
+            <footer id="footer">
+                <div class="container">
+                    <!-- FILA: Contacto + Boletín -->
+                    <div class="row">
+                        <!-- CONTACT INFO -->
+                        <asp:PlaceHolder ID="phInfoContacto" runat="server" Visible="true">
+                            <div class="col-md-6 col-sm-6">
+                                <div class="footer-info">
+                                    <div class="section-title1">
+                                        <h2>Información de contacto</h2>
+                                    </div>
+                                    <address>
+                                        <p>Froilán Roa 7107, La Florida, Chile</p>
+                                        <p>+56 9 2244 1100</p>
+                                        <p><a href="mailto:contacto@bluesky.cl">contacto@bluesky.cl</a></p>
+                                    </address>
+                                    <ul class="social-icon">
+                                        <li><a href="#" class="fa fa-facebook-square" aria-label="Facebook"></a></li>
+                                        <li><a href="#" class="fa fa-twitter" aria-label="Twitter"></a></li>
+                                        <li><a href="#" class="fa fa-instagram" aria-label="Instagram"></a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </asp:PlaceHolder>
+
+
+                        <!-- NEWSLETTER -->
+                        <asp:PlaceHolder ID="phBoletin" runat="server" Visible="true">
+                            <div class="col-md-6 col-sm-6">
+                                <div class="footer-info newsletter-form">
+                                    <div class="section-title2">
+                                        <h2 style="color: #fff;">Suscríbete a nuestro boletín</h2>
+                                    </div>
+                                    <div id="newsletterForm">
+                                        <div class="form-group">
+                                            <div style="display: flex; flex-direction: column; gap: 10px;">
+
+                                                <!-- NOMBRE (placeholder simulado) -->
+                                                <input class="form-control"
+                                                    style="background-color: #1a1a1a; color: #777; border: 1px solid #555; border-radius: 4px; padding: 10px;"
+                                                    name="newsletterNombres"
+                                                    id="newsletterNombres"
+                                                    value="Ingresa tu Nombre y Apellido"
+                                                    required
+                                                    onfocus="if(this.value==='Ingresa tu Nombre y Apellido'){this.value=''; this.style.color='#ffffff';}"
+                                                    onblur="if(this.value===''){this.value='Ingresa tu Nombre y Apellido'; this.style.color='#777777';}" />
+
+                                                <!-- EMAIL (placeholder simulado) -->
+                                                <input type="email"
+                                                    class="form-control"
+                                                    style="background-color: #1a1a1a; color: #777; border: 1px solid #555; border-radius: 4px; padding: 10px;"
+                                                    name="newsletterEmail"
+                                                    id="newsletterEmail"
+                                                    value="Ingresa tu email"
+                                                    required
+                                                    onfocus="if(this.value==='Ingresa tu email'){this.value=''; this.style.color='#ffffff';}"
+                                                    onblur="if(this.value===''){this.value='Ingresa tu email'; this.style.color='#777777';}" />
+
+                                                <!-- BOTÓN -->
+                                                <asp:Button ID="btnSubscribe"
+                                                    runat="server"
+                                                    Text="Suscribirme"
+                                                    CssClass="btn-subscribe"
+                                                    UseSubmitBehavior="false"
+                                                    Style="background-color: #ffcc00; color: #000; font-weight: bold; border: none; border-radius: 4px; padding: 10px 16px; cursor: pointer;" />
+                                            </div>
+
+                                            <span style="color: #bbb; font-size: 13px; display: block; margin-top: 6px;">
+                                                <sup>*</sup> No enviaremos spam a tu correo.
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </asp:PlaceHolder>
+
+
+                    </div>
+
+                    <!-- FILA: Mapa -->
+                    <asp:PlaceHolder ID="phMapa" runat="server" Visible="true">
+                        <div class="row" style="margin-top: 40px;">
+                            <div class="col-md-12">
+                                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3329.1842900248415!2d-70.58206622446607!3d-33.53875827335242!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9662da0f7b27f60b%3A0xbed41b8b12d1f3fd!2sFroil%C3%A1n%20Roa%207107%2C%20La%20Florida%2C%20Regi%C3%B3n%20Metropolitana%2C%20Chile!5e0!3m2!1ses!2scl!4v1691520238186!5m2!1ses!2scl"
+                                    width="100%" height="300" frameborder="0" style="border: 0;" allowfullscreen
+                                    loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                            </div>
+                        </div>
+                    </asp:PlaceHolder>
+
+                    <!-- FILA: Site footer (copyright) -->
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="site-footer text-center">
+                                <p>© 2025 BlueSky Financial - Todos los derechos reservados. Desarrollado por <strong>BlueSky</strong> | Optimización Digital y Transformación Tecnológica.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </asp:PlaceHolder>
+
+        <!-- ========================= OFF-CANVAS ADMIN (IZQUIERDA) ========================= -->
+        <div id="adminSideBackdrop" class="admin-side-backdrop" hidden aria-hidden="true"></div>
+        <aside id="adminSidePanel" runat="server" class="admin-side-panel" role="dialog" aria-modal="true" aria-labelledby="adminPanelTitle" tabindex="-1">
+            <header class="admin-panel-header">
+                <h3 id="adminPanelTitle">Panel de Administrador</h3>
+                <button type="button" class="admin-panel-close" aria-label="Cerrar panel">&times;</button>
+            </header>
+            <nav class="admin-panel-nav" aria-label="Opciones de administración">
+                <ul class="admin-panel-list">
+                    <li><a href="<%: ResolveUrl("~/Admin/ModificaCorreo.aspx") %>"><i class='bx bx-user'></i>Modifica correo alumno</a></li>
+                    <li><a href="<%: ResolveUrl("~/Admin/CrearEvaluaciones.aspx") %>"><i class='bx bx-user'></i>Crear Evaluaciones</a></li>
+                    <li><a href="<%: ResolveUrl("~/Admin/DatosAlumnos.aspx") %>"><i class='bx bx-user'></i>Ver datos alumnos</a></li>
+                    <li><a href="<%: ResolveUrl("~/Admin/Soporte.aspx") %>"><i class='bx bx-user'></i>Soporte</a></li>
+                </ul>
+            </nav>
+        </aside>
+    </form>
+
+    <!-- 1) jQuery (necesario para Owl Carousel y tus JS existentes) -->
+    <script src="<%: ResolveUrl("~/js/jquery.js") %>"></script>
+
+    <!-- 2) Bootstrap 5 Bundle (Popper incluido) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+
+    <!-- 3) Otros scripts (pueden depender de jQuery) -->
+    <script src="<%: ResolveUrl("~/js/owl.carousel.min.js") %>"></script>
+    <script src="<%: ResolveUrl("~/js/smoothscroll.js") %>"></script>
+    <script src="<%: ResolveUrl("~/js/custom.js") %>"></script>
+    <script src="<%: ResolveUrl("~/js/app.js") %>"></script>
+    <script src="<%: ResolveUrl("~/js/home.js") %>"></script>
+
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            AOS.init({
+                once: true,        // la animación se ejecuta una vez
+                duration: 600      // duración de la animación en ms (ajusta a gusto)
+            });
+        });
+    </script>
+</body>
+</html>

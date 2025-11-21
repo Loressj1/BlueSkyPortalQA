@@ -1,0 +1,974 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{C20D1E59-80CF-42B4-BFD5-004DC06035AE}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>bluesky</RootNamespace>
+    <AssemblyName>bluesky</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort>44322</IISExpressSSLPort>
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BCrypt.Net-Next, Version=4.0.3.0, Culture=neutral, PublicKeyToken=1e11be04b6288443, processorArchitecture=MSIL">
+      <HintPath>..\packages\BCrypt.Net-Next.4.0.3\lib\net472\BCrypt.Net-Next.dll</HintPath>
+    </Reference>
+    <Reference Include="BouncyCastle.Cryptography, Version=2.0.0.0, Culture=neutral, PublicKeyToken=072edcf4a5328938, processorArchitecture=MSIL">
+      <HintPath>..\packages\BouncyCastle.Cryptography.2.6.2\lib\net461\BouncyCastle.Cryptography.dll</HintPath>
+    </Reference>
+    <Reference Include="Google.Protobuf, Version=3.30.0.0, Culture=neutral, PublicKeyToken=a7d26565bac4d604, processorArchitecture=MSIL">
+      <HintPath>..\packages\Google.Protobuf.3.30.0\lib\net45\Google.Protobuf.dll</HintPath>
+    </Reference>
+    <Reference Include="itext.barcodes, Version=9.4.0.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\packages\itext.9.4.0\lib\net461\itext.barcodes.dll</HintPath>
+    </Reference>
+    <Reference Include="itext.bouncy-castle-adapter, Version=9.4.0.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\packages\itext.bouncy-castle-adapter.9.4.0\lib\net461\itext.bouncy-castle-adapter.dll</HintPath>
+    </Reference>
+    <Reference Include="itext.bouncy-castle-connector, Version=9.4.0.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\packages\itext.9.4.0\lib\net461\itext.bouncy-castle-connector.dll</HintPath>
+    </Reference>
+    <Reference Include="itext.commons, Version=9.4.0.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\packages\itext.commons.9.4.0\lib\net461\itext.commons.dll</HintPath>
+    </Reference>
+    <Reference Include="itext.forms, Version=9.4.0.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\packages\itext.9.4.0\lib\net461\itext.forms.dll</HintPath>
+    </Reference>
+    <Reference Include="itext.io, Version=9.4.0.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\packages\itext.9.4.0\lib\net461\itext.io.dll</HintPath>
+    </Reference>
+    <Reference Include="itext.kernel, Version=9.4.0.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\packages\itext.9.4.0\lib\net461\itext.kernel.dll</HintPath>
+    </Reference>
+    <Reference Include="itext.layout, Version=9.4.0.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\packages\itext.9.4.0\lib\net461\itext.layout.dll</HintPath>
+    </Reference>
+    <Reference Include="itext.pdfa, Version=9.4.0.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\packages\itext.9.4.0\lib\net461\itext.pdfa.dll</HintPath>
+    </Reference>
+    <Reference Include="itext.pdfua, Version=9.4.0.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\packages\itext.9.4.0\lib\net461\itext.pdfua.dll</HintPath>
+    </Reference>
+    <Reference Include="itext.sign, Version=9.4.0.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\packages\itext.9.4.0\lib\net461\itext.sign.dll</HintPath>
+    </Reference>
+    <Reference Include="itext.styledxmlparser, Version=9.4.0.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\packages\itext.9.4.0\lib\net461\itext.styledxmlparser.dll</HintPath>
+    </Reference>
+    <Reference Include="itext.svg, Version=9.4.0.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\packages\itext.9.4.0\lib\net461\itext.svg.dll</HintPath>
+    </Reference>
+    <Reference Include="itextsharp, Version=5.5.13.4, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\packages\iTextSharp.5.5.13.4\lib\net461\itextsharp.dll</HintPath>
+    </Reference>
+    <Reference Include="K4os.Compression.LZ4, Version=1.3.8.0, Culture=neutral, PublicKeyToken=2186fa9121ef231d, processorArchitecture=MSIL">
+      <HintPath>..\packages\K4os.Compression.LZ4.1.3.8\lib\net462\K4os.Compression.LZ4.dll</HintPath>
+    </Reference>
+    <Reference Include="K4os.Compression.LZ4.Streams, Version=1.3.8.0, Culture=neutral, PublicKeyToken=2186fa9121ef231d, processorArchitecture=MSIL">
+      <HintPath>..\packages\K4os.Compression.LZ4.Streams.1.3.8\lib\net462\K4os.Compression.LZ4.Streams.dll</HintPath>
+    </Reference>
+    <Reference Include="K4os.Hash.xxHash, Version=1.0.8.0, Culture=neutral, PublicKeyToken=32cd54395057cec3, processorArchitecture=MSIL">
+      <HintPath>..\packages\K4os.Hash.xxHash.1.0.8\lib\net462\K4os.Hash.xxHash.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.AsyncInterfaces.8.0.0\lib\net462\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.Extensions.DependencyInjection, Version=5.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.DependencyInjection.5.0.0\lib\net461\Microsoft.Extensions.DependencyInjection.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions, Version=5.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.DependencyInjection.Abstractions.5.0.0\lib\net461\Microsoft.Extensions.DependencyInjection.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Logging, Version=5.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Logging.5.0.0\lib\net461\Microsoft.Extensions.Logging.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Logging.Abstractions, Version=5.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Logging.Abstractions.5.0.0\lib\net461\Microsoft.Extensions.Logging.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Options, Version=5.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Options.5.0.0\lib\net461\Microsoft.Extensions.Options.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Primitives, Version=5.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Primitives.5.0.0\lib\net461\Microsoft.Extensions.Primitives.dll</HintPath>
+    </Reference>
+    <Reference Include="MySql.Data, Version=9.4.0.0, Culture=neutral, PublicKeyToken=c5687fc88969c44d, processorArchitecture=MSIL">
+      <HintPath>..\packages\MySql.Data.9.4.0\lib\net462\MySql.Data.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.4\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Oracle.ManagedDataAccess, Version=4.122.23.1, Culture=neutral, PublicKeyToken=89b483f429c47342, processorArchitecture=MSIL">
+      <HintPath>..\packages\Oracle.ManagedDataAccess.23.26.0\lib\net472\Oracle.ManagedDataAccess.dll</HintPath>
+    </Reference>
+    <Reference Include="RestSharp, Version=112.1.0.0, Culture=neutral, PublicKeyToken=598062e77f915f75, processorArchitecture=MSIL">
+      <HintPath>..\packages\RestSharp.112.1.0\lib\net471\RestSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Buffers, Version=4.0.4.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Buffers.4.6.0\lib\net462\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System" />
+    <Reference Include="System.Configuration.ConfigurationManager, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Configuration.ConfigurationManager.8.0.0\lib\net462\System.Configuration.ConfigurationManager.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Diagnostics.DiagnosticSource, Version=8.0.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Diagnostics.DiagnosticSource.8.0.1\lib\net462\System.Diagnostics.DiagnosticSource.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Formats.Asn1, Version=8.0.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Formats.Asn1.8.0.1\lib\net462\System.Formats.Asn1.dll</HintPath>
+    </Reference>
+    <Reference Include="System.IO.Pipelines, Version=5.0.0.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IO.Pipelines.5.0.2\lib\net461\System.IO.Pipelines.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Management" />
+    <Reference Include="System.Memory, Version=4.0.2.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.4.6.0\lib\net462\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.5.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.6.0\lib\net462\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.6.1.0\lib\net462\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security" />
+    <Reference Include="System.Security.AccessControl, Version=6.0.0.1, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.AccessControl.6.0.1\lib\net461\System.Security.AccessControl.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.Xml, Version=6.0.0.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Cryptography.Xml.6.0.2\lib\net461\System.Security.Cryptography.Xml.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security.Principal.Windows, Version=5.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Principal.Windows.5.0.0\lib\net461\System.Security.Principal.Windows.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Text.Encodings.Web, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Encodings.Web.8.0.0\lib\net462\System.Text.Encodings.Web.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Text.Json, Version=8.0.0.5, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Json.8.0.5\lib\net462\System.Text.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.1.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Threading.Tasks.Extensions.4.6.0\lib\net462\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.ValueTuple, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.ValueTuple.4.5.0\lib\net47\System.ValueTuple.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="Microsoft.Web.Infrastructure, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.2.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ScriptManager.MSAjax">
+      <HintPath>..\packages\Microsoft.AspNet.ScriptManager.MSAjax.5.0.0\lib\net45\Microsoft.ScriptManager.MSAjax.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ScriptManager.WebForms">
+      <HintPath>..\packages\Microsoft.AspNet.ScriptManager.WebForms.5.0.0\lib\net45\Microsoft.ScriptManager.WebForms.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Optimization, Version=1.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35">
+      <HintPath>..\packages\Microsoft.AspNet.Web.Optimization.1.1.3\lib\net40\System.Web.Optimization.dll</HintPath>
+    </Reference>
+    <Reference Include="WebGrease">
+      <Private>True</Private>
+      <HintPath>..\packages\WebGrease.1.6.0\lib\WebGrease.dll</HintPath>
+    </Reference>
+    <Reference Include="Antlr3.Runtime">
+      <Private>True</Private>
+      <HintPath>..\packages\Antlr.3.5.0.2\lib\Antlr3.Runtime.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Web.Optimization.WebForms">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Web.Optimization.WebForms.1.1.3\lib\net45\Microsoft.AspNet.Web.Optimization.WebForms.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.FriendlyUrls">
+      <HintPath>..\packages\Microsoft.AspNet.FriendlyUrls.Core.1.0.2\lib\net45\Microsoft.AspNet.FriendlyUrls.dll</HintPath>
+    </Reference>
+    <Reference Include="ZstdSharp, Version=0.8.5.0, Culture=neutral, PublicKeyToken=8d151af33a4ad5cf, processorArchitecture=MSIL">
+      <HintPath>..\packages\ZstdSharp.Port.0.8.5\lib\net462\ZstdSharp.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform">
+      <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="About.aspx" />
+    <Content Include="Admin\CrearEvaluaciones.aspx" />
+    <Content Include="Admin\DatosAlumnos.aspx" />
+    <Content Include="Admin\ModificaCorreo.aspx" />
+    <Content Include="Admin\Soporte.aspx" />
+    <Content Include="Ciberseguridad.aspx" />
+    <Content Include="Contact.aspx" />
+    <Content Include="CrearSesion.aspx" />
+    <Content Include="css\app.css" />
+    <Content Include="css\home.css" />
+    <Content Include="CursoExcelIntermedio.aspx" />
+    <Content Include="Cursos.aspx" />
+    <Content Include="Content\bootstrap-grid.css" />
+    <Content Include="Content\bootstrap-grid.min.css" />
+    <Content Include="Content\bootstrap-grid.rtl.css" />
+    <Content Include="Content\bootstrap-grid.rtl.min.css" />
+    <Content Include="Content\bootstrap-reboot.css" />
+    <Content Include="Content\bootstrap-reboot.min.css" />
+    <Content Include="Content\bootstrap-reboot.rtl.css" />
+    <Content Include="Content\bootstrap-reboot.rtl.min.css" />
+    <Content Include="Content\bootstrap-utilities.css" />
+    <Content Include="Content\bootstrap-utilities.min.css" />
+    <Content Include="Content\bootstrap-utilities.rtl.css" />
+    <Content Include="Content\bootstrap-utilities.rtl.min.css" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\bootstrap.rtl.css" />
+    <Content Include="Content\bootstrap.rtl.min.css" />
+    <Content Include="Content\Site.css" />
+    <Content Include="css\bootstrap.min.css" />
+    <Content Include="css\font-awesome.min.css" />
+    <Content Include="css\owl.carousel.css" />
+    <Content Include="css\owl.theme.default.min.css" />
+    <Content Include="css\templatemo-style.css" />
+    <Content Include="docs\programa-ciberseguridad-basica.pdf" />
+    <Content Include="docs\programa-educacion-financiera.pdf" />
+    <Content Include="docs\Programa-Excel-Basico.pdf" />
+    <Content Include="docs\programa-excel-intermedio.pdf" />
+    <Content Include="docs\programa-gestion-procesos.pdf" />
+    <Content Include="docs\programa-gestion-proyectos.pdf" />
+    <Content Include="docs\programa-marketing-digital.pdf" />
+    <Content Include="docs\programa-ms-office.pdf" />
+    <Content Include="docs\programa-organizacion-efectiva.pdf" />
+    <Content Include="docs\programa-powerpoint-profesional.pdf" />
+    <Content Include="docs\programa-sql-introduccion.pdf" />
+    <Content Include="docs\programa-word-basico.pdf" />
+    <Content Include="Evaluaciones\EvaluacionCiberseguridadBasica.aspx" />
+    <Content Include="Evaluaciones\EvaluacionEducacionFinanciera.aspx" />
+    <Content Include="Evaluaciones\EvaluacionExcelBasico.aspx" />
+    <Content Include="Evaluaciones\EvaluacionExcelIntermedio.aspx" />
+    <Content Include="Evaluaciones\EvaluacionGestionDeProyectos.aspx" />
+    <Content Include="Evaluaciones\EvaluacionHerramientasDeOrganizacion.aspx" />
+    <Content Include="Evaluaciones\EvaluacionHerramientasDeProceso.aspx" />
+    <Content Include="Evaluaciones\EvaluacionHerramientasOficceBasica.aspx" />
+    <Content Include="Evaluaciones\EvaluacionIntroduccionSQL.aspx" />
+    <Content Include="Evaluaciones\EvaluacionMarketingDigital.aspx" />
+    <Content Include="Evaluaciones\EvaluacionPowerPointIntermedio.aspx" />
+    <Content Include="Evaluaciones\EvaluacionWordBasico.aspx" />
+    <Content Include="images\agile.jpeg" />
+    <Content Include="images\atencion-cliente.jpeg" />
+    <Content Include="images\ATENCION-CLIENTE2.jpeg" />
+    <Content Include="images\author-image1.jpg" />
+    <Content Include="images\author-image2.jpg" />
+    <Content Include="images\author-image3.jpg" />
+    <Content Include="images\author-image4.jpg" />
+    <Content Include="images\AWS.jfif" />
+    <Content Include="images\bluesky.png" />
+    <Content Include="images\BLUESKYYYY.png" />
+    <Content Include="images\ciberseguridad.jpeg" />
+    <Content Include="images\CIBERSEGURIDAD1.jfif" />
+    <Content Include="images\compliance.jpeg" />
+    <Content Include="images\compliance2.jpeg" />
+    <Content Include="images\contact-image.jpg" />
+    <Content Include="images\courses-image1.jpg" />
+    <Content Include="images\courses-image2.jpg" />
+    <Content Include="images\courses-image3.jpg" />
+    <Content Include="images\courses-image4.jpg" />
+    <Content Include="images\courses-image5.jpg" />
+    <Content Include="images\educacion-financiera.jpeg" />
+    <Content Include="images\educacion-financiera1.jfif" />
+    <Content Include="images\equipo\david.png" />
+    <Content Include="images\equipo\juan.png" />
+    <Content Include="images\equipo\lorenzo.png" />
+    <Content Include="images\equipo\matias.png" />
+    <Content Include="images\evaluacion-financiera2.jpg" />
+    <Content Include="images\excel intermedio.jpg" />
+    <Content Include="images\excel-intermedio.jpeg" />
+    <Content Include="images\EXCEL-PORTADA.jpeg" />
+    <Content Include="images\excel.jpeg" />
+    <Content Include="images\excel.jpg" />
+    <Content Include="images\ExcelIntermdio.jpeg" />
+    <Content Include="images\findamentos-credito.jpeg" />
+    <Content Include="images\Firma-BLUESKY.jfif" />
+    <Content Include="images\gestion de proyectos.jpeg" />
+    <Content Include="images\GESTION PROCESOS ORGANIZACION.jpeg" />
+    <Content Include="images\gestion-proyectos1.PNG" />
+    <Content Include="images\HERRAMIENTAS EFECTIVAS DEL TRABAJO.jpeg" />
+    <Content Include="images\herramientas1.jpeg" />
+    <Content Include="images\HerramientasMS.jpeg" />
+    <Content Include="images\LOGO-BLUESKY.png" />
+    <Content Include="images\MARKETING DIGITAL.jpeg" />
+    <Content Include="images\marketingDigital.jpeg" />
+    <Content Include="images\metodologia agil.jpeg" />
+    <Content Include="images\Microsoft-Powerpoint.png" />
+    <Content Include="images\MS-OFICCE.jpeg" />
+    <Content Include="images\OPERACIONAL.jpeg" />
+    <Content Include="images\portal-bluesky.png" />
+    <Content Include="images\PORTAL-CAPA.png" />
+    <Content Include="images\porwerbi22.jpeg" />
+    <Content Include="images\powerbi.jpeg" />
+    <Content Include="images\powerpoint.jpeg" />
+    <Content Include="images\Proceso-organizacional.jpeg" />
+    <Content Include="images\proteccion de datos1.jpeg" />
+    <Content Include="images\proteccion-datos.jpeg" />
+    <Content Include="images\resenas\avatarFemenino.png" />
+    <Content Include="images\resenas\avatarFemino.jfif" />
+    <Content Include="images\resenas\avatarMasculino.jfif" />
+    <Content Include="images\riesgo operacional.jpg" />
+    <Content Include="images\seguridad.png" />
+    <Content Include="images\slider-image1.jpg" />
+    <Content Include="images\slider-image2.jpg" />
+    <Content Include="images\slider-image3.jpg" />
+    <Content Include="images\sql introduccion.jpeg" />
+    <Content Include="images\sql-introduccion.jpg" />
+    <Content Include="images\sql1.jpg" />
+    <Content Include="images\tst-image1.jpg" />
+    <Content Include="images\tst-image2.jpg" />
+    <Content Include="images\tst-image3.jpg" />
+    <Content Include="images\tst-image4.jpg" />
+    <Content Include="images\WORD-BASICO.png" />
+    <Content Include="images\WORD-PORTADA.jpeg" />
+    <Content Include="prueba\certificado.aspx" />
+    <Content Include="StartCursos\CiberseguridadBasico.aspx" />
+    <Content Include="StartCursos\DigitalMarketing.aspx" />
+    <Content Include="StartCursos\EducacionFinancieraBasica.aspx" />
+    <Content Include="StartCursos\ExcelBasico.aspx" />
+    <Content Include="StartCursos\ExcelIntermedio.aspx" />
+    <Content Include="StartCursos\GestionDeProyectos.aspx" />
+    <Content Include="StartCursos\HerramientasDeGestionProceso.aspx" />
+    <Content Include="StartCursos\HerramientasDeMsOficce.aspx" />
+    <Content Include="StartCursos\HerramientasDeOrganizacion.aspx" />
+    <Content Include="StartCursos\IntroduccionAlSql.aspx" />
+    <Content Include="StartCursos\PowerPointPro.aspx" />
+    <Content Include="StartCursos\WordBasico.aspx" />
+    <Content Include="CursoWordBasico.aspx" />
+    <Content Include="Default.aspx" />
+    <Content Include="EducacionFinanciera.aspx" />
+    <Content Include="ExcelCurso.aspx" />
+    <Content Include="favicon.ico" />
+    <Content Include="fonts\fontawesome-webfont.svg" />
+    <Content Include="GestionProyectos.aspx" />
+    <Content Include="Global.asax" />
+    <Content Include="HerramientasGestionProcesos.aspx" />
+    <Content Include="HerramientasMsOficce.aspx" />
+    <Content Include="HerramientasOrganizacion.aspx" />
+    <Content Include="IniciarSesion.aspx" />
+    <Content Include="IntroduccionSQL.aspx" />
+    <Content Include="js\app.js" />
+    <Content Include="js\bootstrap.min.js" />
+    <Content Include="js\custom.js" />
+    <Content Include="js\home.js" />
+    <Content Include="js\jquery.js" />
+    <Content Include="js\owl.carousel.min.js" />
+    <Content Include="js\smoothscroll.js" />
+    <Content Include="MarketingDigital.aspx" />
+    <Content Include="obj\Debug\bluesky.csproj.FileListAbsolute.txt" />
+    <Content Include="obj\Debug\bluesky.dll" />
+    <Content Include="obj\Debug\bluesky.pdb" />
+    <Content Include="OlvidasteContrasena.aspx" />
+    <Content Include="PowerPointIntermedio.aspx" />
+    <Content Include="Scripts\bootstrap.bundle.js" />
+    <Content Include="Scripts\bootstrap.bundle.min.js" />
+    <Content Include="Scripts\bootstrap.esm.js" />
+    <Content Include="Scripts\bootstrap.esm.min.js" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="Scripts\bootstrap.min.js.map" />
+    <Content Include="Scripts\bootstrap.js.map" />
+    <Content Include="Scripts\bootstrap.esm.min.js.map" />
+    <Content Include="Scripts\bootstrap.esm.js.map" />
+    <Content Include="Scripts\bootstrap.bundle.min.js.map" />
+    <Content Include="Scripts\bootstrap.bundle.js.map" />
+    <Content Include="Content\bootstrap.rtl.min.css.map" />
+    <Content Include="Content\bootstrap.rtl.css.map" />
+    <Content Include="Content\bootstrap.min.css.map" />
+    <Content Include="Content\bootstrap.css.map" />
+    <Content Include="Content\bootstrap-utilities.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-utilities.rtl.css.map" />
+    <Content Include="Content\bootstrap-utilities.min.css.map" />
+    <Content Include="Content\bootstrap-utilities.css.map" />
+    <Content Include="Content\bootstrap-reboot.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-reboot.rtl.css.map" />
+    <Content Include="Content\bootstrap-reboot.min.css.map" />
+    <Content Include="Content\bootstrap-reboot.css.map" />
+    <Content Include="Content\bootstrap-grid.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-grid.rtl.css.map" />
+    <Content Include="Content\bootstrap-grid.min.css.map" />
+    <Content Include="Content\bootstrap-grid.css.map" />
+    <Content Include="fonts\fontawesome-webfont.eot" />
+    <Content Include="fonts\fontawesome-webfont.ttf" />
+    <Content Include="fonts\fontawesome-webfont.woff" />
+    <Content Include="fonts\fontawesome-webfont.woff2" />
+    <Content Include="fonts\FontAwesome.otf" />
+    <Content Include="obj\Debug\bluesky.csproj.AssemblyReference.cache" />
+    <Content Include="obj\Debug\bluesky.csproj.CoreCompileInputs.cache" />
+    <Content Include="obj\Debug\bluesky.csproj.Up2Date" />
+    <Content Include="obj\Debug\DesignTimeResolveAssemblyReferencesInput.cache" />
+    <Content Include="Auth.Master" />
+    <Content Include="ppts\Curso-Excel-Basico.pptx" />
+    <Content Include="ppts\Ciberseguridad_basica_tacticas_y_herramientas.pptx" />
+    <Content Include="ppts\Educacion financiera.pptx" />
+    <Content Include="ppts\Gestion de proyectos - herramientas claves.pptx" />
+    <Content Include="ppts\Herramientas basicas de ms office.pptx" />
+    <Content Include="ppts\Herramientas para la gestion de procesos en la organizacion.pptx" />
+    <Content Include="ppts\Herramientas para organizacion efectiva del trabajo.pptx" />
+    <Content Include="ppts\WORD-BASICO.pptx" />
+    <Content Include="ppts\MarketingDigital.pptx" />
+    <Content Include="ppts\Herramientas de excel intermedio.pptx" />
+    <None Include="Oracle.DataAccess.Common.Configuration.Section.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Oracle.ManagedDataAccess.Client.Configuration.Section.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <Content Include="pdf\Ciberseguridad_basica_tacticas_y_herramientas.pdf" />
+    <Content Include="pdf\Curso-Analisis-de-Datos-Intermedio.pdf" />
+    <Content Include="pdf\Curso-Excel-Basico.pdf" />
+    <Content Include="pdf\Curso-PowerPoint-Intermedio.pdf" />
+    <Content Include="pdf\Educacion financiera.pdf" />
+    <Content Include="pdf\Gestion de proyectos - herramientas claves.pdf" />
+    <Content Include="pdf\Herramientas basicas de ms office.pdf" />
+    <Content Include="pdf\Herramientas de excel intermedio.pdf" />
+    <Content Include="pdf\Herramientas para la gestion de procesos en la organizacion.pdf" />
+    <Content Include="pdf\Herramientas para organizacion efectiva del trabajo.pdf" />
+    <Content Include="pdf\MarketingDigital.pdf" />
+    <Content Include="pdf\WORD-BASICO.pdf" />
+    <Content Include="ppts\Curso-Analisis-de-Datos-Intermedio.pptx" />
+    <Content Include="ppts\Curso-PowerPoint-Intermedio.pptx" />
+    <None Include="Scripts\jquery-3.7.0.intellisense.js" />
+    <Content Include="Scripts\jquery-3.7.0.js" />
+    <Content Include="Scripts\jquery-3.7.0.min.js" />
+    <Content Include="Scripts\jquery-3.7.0.slim.js" />
+    <Content Include="Scripts\jquery-3.7.0.slim.min.js" />
+    <Content Include="Scripts\modernizr-2.8.3.js" />
+    <Content Include="Scripts\WebForms\DetailsView.js" />
+    <Content Include="Scripts\WebForms\Focus.js" />
+    <Content Include="Scripts\WebForms\GridView.js" />
+    <Content Include="Scripts\WebForms\Menu.js" />
+    <Content Include="Scripts\WebForms\MenuStandards.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjax.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjaxApplicationServices.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjaxComponentModel.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjaxCore.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjaxGlobalization.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjaxHistory.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjaxNetwork.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjaxSerialization.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjaxTimer.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjaxWebForms.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjaxWebServices.js" />
+    <Content Include="Scripts\WebForms\SmartNav.js" />
+    <Content Include="Scripts\WebForms\TreeView.js" />
+    <Content Include="Scripts\WebForms\WebForms.js" />
+    <Content Include="Scripts\WebForms\WebParts.js" />
+    <Content Include="Scripts\WebForms\WebUIValidation.js" />
+    <Content Include="Site.Master" />
+    <Content Include="Uploads\Ciberseguridad_basica_tacticas_y_herramientas.pdf" />
+    <Content Include="Uploads\programa-ciberseguridad-basica.pdf" />
+    <Content Include="Uploads\programa-educacion-financiera.pdf" />
+    <Content Include="Uploads\Programa-Excel-Basico.pdf" />
+    <Content Include="Uploads\programa-excel-intermedio.pdf" />
+    <Content Include="Uploads\programa-gestion-procesos.pdf" />
+    <Content Include="Uploads\programa-gestion-proyectos.pdf" />
+    <Content Include="Uploads\programa-marketing-digital.pdf" />
+    <Content Include="Uploads\programa-ms-office.pdf" />
+    <Content Include="Uploads\programa-organizacion-efectiva.pdf" />
+    <Content Include="Uploads\programa-powerbi-rrhh.pdf" />
+    <Content Include="Uploads\programa-powerpoint-profesional.pdf" />
+    <Content Include="Uploads\programa-sql-introduccion.pdf" />
+    <Content Include="Uploads\programa-word-basico.pdf" />
+    <Content Include="Uploads\programa_Atencion_al_Cliente_y_Comunicacion_Asertiva.pdf" />
+    <Content Include="Uploads\programa_Compliance_y_Etica_Corporativa.pdf" />
+    <Content Include="Uploads\programa_Fundamentos_de_Credito_y_Evaluacion_Financiera.pdf" />
+    <Content Include="Uploads\programa_Fundamentos_Riesgo_Operacional_y_Controles.pdf" />
+    <Content Include="Uploads\programa_Introduccion_a_Scrum_y_Metodologias_Agiles_final.pdf" />
+    <Content Include="Uploads\programa_Proteccion_Datos_Personales_y_Buenas_Practicas_final.pdf" />
+    <Content Include="Uploads\programa_Seguridad_en_la_Nube_Buenas_Practicas_Azure_AWS.pdf" />
+    <Content Include="ViewSwitcher.ascx" />
+    <Content Include="Web.config" />
+    <Content Include="Bundle.config" />
+    <Content Include="Site.Mobile.Master" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="About.aspx.cs">
+      <DependentUpon>About.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="About.aspx.designer.cs">
+      <DependentUpon>About.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\CrearEvaluaciones.aspx.cs">
+      <DependentUpon>CrearEvaluaciones.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\CrearEvaluaciones.aspx.designer.cs">
+      <DependentUpon>CrearEvaluaciones.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\DatosAlumnos.aspx.cs">
+      <DependentUpon>DatosAlumnos.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\DatosAlumnos.aspx.designer.cs">
+      <DependentUpon>DatosAlumnos.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\ModificaCorreo.aspx.cs">
+      <DependentUpon>ModificaCorreo.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\ModificaCorreo.aspx.designer.cs">
+      <DependentUpon>ModificaCorreo.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\Soporte.aspx.cs">
+      <DependentUpon>Soporte.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\Soporte.aspx.designer.cs">
+      <DependentUpon>Soporte.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="App_Start\BundleConfig.cs" />
+    <Compile Include="Auth.Master.cs">
+      <DependentUpon>Auth.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Auth.Master.designer.cs">
+      <DependentUpon>Auth.Master</DependentUpon>
+    </Compile>
+    <Compile Include="Ciberseguridad.aspx.cs">
+      <DependentUpon>Ciberseguridad.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Ciberseguridad.aspx.designer.cs">
+      <DependentUpon>Ciberseguridad.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Contact.aspx.cs">
+      <DependentUpon>Contact.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Contact.aspx.designer.cs">
+      <DependentUpon>Contact.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CrearSesion.aspx.cs">
+      <DependentUpon>CrearSesion.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CrearSesion.aspx.designer.cs">
+      <DependentUpon>CrearSesion.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CursoExcelIntermedio.aspx.cs">
+      <DependentUpon>CursoExcelIntermedio.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CursoExcelIntermedio.aspx.designer.cs">
+      <DependentUpon>CursoExcelIntermedio.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Cursos.aspx.cs">
+      <DependentUpon>Cursos.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Cursos.aspx.designer.cs">
+      <DependentUpon>Cursos.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Evaluaciones\EvaluacionCiberseguridadBasica.aspx.cs">
+      <DependentUpon>EvaluacionCiberseguridadBasica.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Evaluaciones\EvaluacionCiberseguridadBasica.aspx.designer.cs">
+      <DependentUpon>EvaluacionCiberseguridadBasica.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Evaluaciones\EvaluacionEducacionFinanciera.aspx.cs">
+      <DependentUpon>EvaluacionEducacionFinanciera.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Evaluaciones\EvaluacionEducacionFinanciera.aspx.designer.cs">
+      <DependentUpon>EvaluacionEducacionFinanciera.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Evaluaciones\EvaluacionExcelBasico.aspx.cs">
+      <DependentUpon>EvaluacionExcelBasico.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Evaluaciones\EvaluacionExcelBasico.aspx.designer.cs">
+      <DependentUpon>EvaluacionExcelBasico.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Evaluaciones\EvaluacionExcelIntermedio.aspx.cs">
+      <DependentUpon>EvaluacionExcelIntermedio.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Evaluaciones\EvaluacionExcelIntermedio.aspx.designer.cs">
+      <DependentUpon>EvaluacionExcelIntermedio.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Evaluaciones\EvaluacionGestionDeProyectos.aspx.cs">
+      <DependentUpon>EvaluacionGestionDeProyectos.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Evaluaciones\EvaluacionGestionDeProyectos.aspx.designer.cs">
+      <DependentUpon>EvaluacionGestionDeProyectos.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Evaluaciones\EvaluacionHerramientasDeOrganizacion.aspx.cs">
+      <DependentUpon>EvaluacionHerramientasDeOrganizacion.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Evaluaciones\EvaluacionHerramientasDeOrganizacion.aspx.designer.cs">
+      <DependentUpon>EvaluacionHerramientasDeOrganizacion.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Evaluaciones\EvaluacionHerramientasDeProceso.aspx.cs">
+      <DependentUpon>EvaluacionHerramientasDeProceso.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Evaluaciones\EvaluacionHerramientasDeProceso.aspx.designer.cs">
+      <DependentUpon>EvaluacionHerramientasDeProceso.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Evaluaciones\EvaluacionHerramientasOficceBasica.aspx.cs">
+      <DependentUpon>EvaluacionHerramientasOficceBasica.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Evaluaciones\EvaluacionHerramientasOficceBasica.aspx.designer.cs">
+      <DependentUpon>EvaluacionHerramientasOficceBasica.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Evaluaciones\EvaluacionIntroduccionSQL.aspx.cs">
+      <DependentUpon>EvaluacionIntroduccionSQL.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Evaluaciones\EvaluacionIntroduccionSQL.aspx.designer.cs">
+      <DependentUpon>EvaluacionIntroduccionSQL.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Evaluaciones\EvaluacionMarketingDigital.aspx.cs">
+      <DependentUpon>EvaluacionMarketingDigital.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Evaluaciones\EvaluacionMarketingDigital.aspx.designer.cs">
+      <DependentUpon>EvaluacionMarketingDigital.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Evaluaciones\EvaluacionPowerPointIntermedio.aspx.cs">
+      <DependentUpon>EvaluacionPowerPointIntermedio.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Evaluaciones\EvaluacionPowerPointIntermedio.aspx.designer.cs">
+      <DependentUpon>EvaluacionPowerPointIntermedio.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Evaluaciones\EvaluacionWordBasico.aspx.cs">
+      <DependentUpon>EvaluacionWordBasico.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Evaluaciones\EvaluacionWordBasico.aspx.designer.cs">
+      <DependentUpon>EvaluacionWordBasico.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="models\DatosAlumnos.cs" />
+    <Compile Include="models\Evaluacion.cs" />
+    <Compile Include="models\Soporte.cs" />
+    <Compile Include="models\Usuario.cs" />
+    <Compile Include="prueba\certificado.aspx.cs">
+      <DependentUpon>certificado.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="prueba\certificado.aspx.designer.cs">
+      <DependentUpon>certificado.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="StartCursos\CiberseguridadBasico.aspx.cs">
+      <DependentUpon>CiberseguridadBasico.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="StartCursos\CiberseguridadBasico.aspx.designer.cs">
+      <DependentUpon>CiberseguridadBasico.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="StartCursos\DigitalMarketing.aspx.cs">
+      <DependentUpon>DigitalMarketing.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="StartCursos\DigitalMarketing.aspx.designer.cs">
+      <DependentUpon>DigitalMarketing.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="StartCursos\EducacionFinancieraBasica.aspx.cs">
+      <DependentUpon>EducacionFinancieraBasica.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="StartCursos\EducacionFinancieraBasica.aspx.designer.cs">
+      <DependentUpon>EducacionFinancieraBasica.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="StartCursos\ExcelBasico.aspx.cs">
+      <DependentUpon>ExcelBasico.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="StartCursos\ExcelBasico.aspx.designer.cs">
+      <DependentUpon>ExcelBasico.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="StartCursos\ExcelIntermedio.aspx.cs">
+      <DependentUpon>ExcelIntermedio.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="StartCursos\ExcelIntermedio.aspx.designer.cs">
+      <DependentUpon>ExcelIntermedio.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="StartCursos\GestionDeProyectos.aspx.cs">
+      <DependentUpon>GestionDeProyectos.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="StartCursos\GestionDeProyectos.aspx.designer.cs">
+      <DependentUpon>GestionDeProyectos.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="StartCursos\HerramientasDeGestionProceso.aspx.cs">
+      <DependentUpon>HerramientasDeGestionProceso.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="StartCursos\HerramientasDeGestionProceso.aspx.designer.cs">
+      <DependentUpon>HerramientasDeGestionProceso.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="StartCursos\HerramientasDeMsOficce.aspx.cs">
+      <DependentUpon>HerramientasDeMsOficce.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="StartCursos\HerramientasDeMsOficce.aspx.designer.cs">
+      <DependentUpon>HerramientasDeMsOficce.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="StartCursos\HerramientasDeOrganizacion.aspx.cs">
+      <DependentUpon>HerramientasDeOrganizacion.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="StartCursos\HerramientasDeOrganizacion.aspx.designer.cs">
+      <DependentUpon>HerramientasDeOrganizacion.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="StartCursos\IntroduccionAlSql.aspx.cs">
+      <DependentUpon>IntroduccionAlSql.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="StartCursos\IntroduccionAlSql.aspx.designer.cs">
+      <DependentUpon>IntroduccionAlSql.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="StartCursos\PowerPointPro.aspx.cs">
+      <DependentUpon>PowerPointPro.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="StartCursos\PowerPointPro.aspx.designer.cs">
+      <DependentUpon>PowerPointPro.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="StartCursos\WordBasico.aspx.cs">
+      <DependentUpon>WordBasico.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="StartCursos\WordBasico.aspx.designer.cs">
+      <DependentUpon>WordBasico.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CursoWordBasico.aspx.cs">
+      <DependentUpon>CursoWordBasico.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CursoWordBasico.aspx.designer.cs">
+      <DependentUpon>CursoWordBasico.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Default.aspx.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Default.aspx.designer.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="EducacionFinanciera.aspx.cs">
+      <DependentUpon>EducacionFinanciera.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="EducacionFinanciera.aspx.designer.cs">
+      <DependentUpon>EducacionFinanciera.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ExcelCurso.aspx.cs">
+      <DependentUpon>ExcelCurso.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ExcelCurso.aspx.designer.cs">
+      <DependentUpon>ExcelCurso.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="GestionProyectos.aspx.cs">
+      <DependentUpon>GestionProyectos.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="GestionProyectos.aspx.designer.cs">
+      <DependentUpon>GestionProyectos.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="HerramientasGestionProcesos.aspx.cs">
+      <DependentUpon>HerramientasGestionProcesos.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="HerramientasGestionProcesos.aspx.designer.cs">
+      <DependentUpon>HerramientasGestionProcesos.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="HerramientasMsOficce.aspx.cs">
+      <DependentUpon>HerramientasMsOficce.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="HerramientasMsOficce.aspx.designer.cs">
+      <DependentUpon>HerramientasMsOficce.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="HerramientasOrganizacion.aspx.cs">
+      <DependentUpon>HerramientasOrganizacion.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="HerramientasOrganizacion.aspx.designer.cs">
+      <DependentUpon>HerramientasOrganizacion.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="IniciarSesion.aspx.cs">
+      <DependentUpon>IniciarSesion.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="IniciarSesion.aspx.designer.cs">
+      <DependentUpon>IniciarSesion.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="IntroduccionSQL.aspx.cs">
+      <DependentUpon>IntroduccionSQL.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="IntroduccionSQL.aspx.designer.cs">
+      <DependentUpon>IntroduccionSQL.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="MarketingDigital.aspx.cs">
+      <DependentUpon>MarketingDigital.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="MarketingDigital.aspx.designer.cs">
+      <DependentUpon>MarketingDigital.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="obj\Debug\.NETFramework,Version=v4.7.2.AssemblyAttributes.cs" />
+    <Compile Include="OlvidasteContrasena.aspx.cs">
+      <DependentUpon>OlvidasteContrasena.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="OlvidasteContrasena.aspx.designer.cs">
+      <DependentUpon>OlvidasteContrasena.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PowerPointIntermedio.aspx.cs">
+      <DependentUpon>PowerPointIntermedio.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PowerPointIntermedio.aspx.designer.cs">
+      <DependentUpon>PowerPointIntermedio.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Site.Master.cs">
+      <DependentUpon>Site.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Site.Master.designer.cs">
+      <DependentUpon>Site.Master</DependentUpon>
+    </Compile>
+    <Compile Include="Site.Mobile.Master.cs">
+      <DependentUpon>Site.Mobile.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Site.Mobile.Master.designer.cs">
+      <DependentUpon>Site.Mobile.Master</DependentUpon>
+    </Compile>
+    <Compile Include="ViewSwitcher.ascx.cs">
+      <DependentUpon>ViewSwitcher.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ViewSwitcher.ascx.designer.cs">
+      <DependentUpon>ViewSwitcher.ascx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="obj\Debug\TempPE\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+    <Content Include="Scripts\jquery-3.7.0.slim.min.map" />
+    <Content Include="Scripts\jquery-3.7.0.min.map" />
+    <Content Include="Uploads\Curso-Excel-Basico.pdf" />
+    <Content Include="Uploads\Educacion financiera.pdf" />
+    <Content Include="Uploads\Gestion de proyectos - herramientas claves.pdf" />
+    <Content Include="Uploads\Herramientas basicas de ms office.pdf" />
+    <Content Include="Uploads\Herramientas para la gestion de procesos en la organizacion.pdf" />
+    <Content Include="Uploads\Marketing Digital.pdf" />
+    <Content Include="Uploads\WORD-BASICO.pdf" />
+    <None Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>61129</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:60000/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>Este proyecto hace referencia a los paquetes NuGet que faltan en este equipo. Use la restauración de paquetes NuGet para descargarlos. Para obtener más información, consulte http://go.microsoft.com/fwlink/?LinkID=322105. El archivo que falta es {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>
